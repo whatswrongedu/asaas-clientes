@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="delete-clientesFlow" doc:id="3bbfb9f6-a8c5-4607-a718-1313c603baa5" >
+		<logger level="INFO" doc:name="Logger - Inicio do fluxo de deleção de clientes" doc:id="92356aed-2a03-4d5d-bdba-44d5bc9c476f" message="Inicio do fluxo de deleção de clientes"/>
+		<http:request doc:name="Request" doc:id="5f3836a4-5588-43c9-a6df-76384024a069" config-ref="HTTP_Request_config_asaas" path="/v3/customers" >
+			<http:headers ><![CDATA[#[output application/java
+---
+{
+    "access_token": "\$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OmFjYThhOThkLTRiZjctNDRjMy05OTFjLTJmMDdjYmQyMWU0Yjo6JGFhY2hfMjZmN2I1NzMtZWZkZi00MjA5LTlkOGUtMTI2NmE5MTA4YzQx",
+    "User-Agent": "asaas-clientes/1.0"
+}]]]></http:headers>
+		</http:request>
+	</sub-flow>
+</mule>
